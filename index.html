@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MYFLIX</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <h1>WELL<span>COME</span></h1>
+</div>
+
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+  <div class="logo">
+    MY<span>FLIX</span>
+  </div>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Movies</a>
+    <a href="#">Popular</a>
+    <a href="#">Trending</a>
+  </nav>
+
+  <div class="profile">
+
+    <input type="text"
+    id="searchInput"
+    placeholder="Search movie...">
+
+    <img src="https://i.pravatar.cc/100">
+
+  </div>
+
+</header>
+
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="cinematic-bg"></div>
+<div class="lights"></div>
+
+<div class="bg-slider">
+
+  <div class="bg-slide active"></div>
+  <div class="bg-slide"></div>
+  <div class="bg-slide"></div>
+
+</div>
+
+  <div class="overlay"></div>
+
+  <div class="hero-content">
+
+    <p class="top-tag">
+      NEW CINEMATIC EXPERIENCE
+    </p>
+
+    <h1>
+      MYFLIX<br>
+      BY : ZII
+    </h1>
+
+    <p>
+      Explore futuristic worlds, superheroes,
+      legendary action movies and premium entertainment.
+    </p>
+
+    <div class="hero-buttons">
+
+      <button class="play-btn"
+      onclick="openTrailer('videos/videoplayback.mp4')">
+
+        ▶ Watch Now
+
+      </button>
+
+      <button class="list-btn">
+        + My List
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- MOVIES -->
+<section class="movies">
+
+  <div class="section-title">
+    <h2>Trending Movies</h2>
+  </div>
+
+
+  <div class="movie-container">
+
+
+    <!-- CARD -->
+    <div class="movie-card"
+    onclick="openTrailer('videos/videoplayback.mp4')">
+      <img src="https://image.tmdb.org/t/p/original/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg">
+
+      <div class="movie-overlay">
+
+        <h3>Avengers Endgame</h3>
+
+        <p>Marvel • Action</p>
+
+        <button>▶ Trailer</button>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- CARD -->
+    <div class="movie-card"
+    onclick="openTrailer('videos/batman.mp4')">
+      <img src="https://image.tmdb.org/t/p/original/74xTEgt7R36Fpooo50r9T25onhq.jpg">
+
+      <div class="movie-overlay">
+
+        <h3>The Batman</h3>
+
+        <p>DC • Dark</p>
+
+        <button>▶ Trailer</button>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- CARD -->
+    <div class="movie-card"
+    onclick="openTrailer('videos/dune.mp4')">
+
+      <img src="https://image.tmdb.org/t/p/original/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg">
+
+      <div class="movie-overlay">
+
+        <h3>Interstellar</h3>
+
+        <p>Sci-Fi • Space</p>
+
+        <button>▶ Trailer</button>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- CARD -->
+    <div class="movie-card"
+    onclick="openTrailer('videos/interstellar.mp4')">
+
+      <img src="https://image.tmdb.org/t/p/original/fZPSd91yGE9fCcCe6OoQr6E3Bev.jpg">
+
+      <div class="movie-overlay">
+
+        <h3>John Wick 4</h3>
+
+        <p>Action • Crime</p>
+
+        <button>▶ Trailer</button>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- CARD -->
+    <div class="movie-card"
+    onclick="openTrailer('videos/jhonwick.mp4')">
+
+      <img src="https://image.tmdb.org/t/p/original/d5NXSklXo0qyIYkgV94XAgMIckC.jpg">
+
+      <div class="movie-overlay">
+
+        <h3>Dune</h3>
+
+        <p>Sci-Fi • Epic</p>
+
+        <button>▶ Trailer</button>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- CARD -->
+    <div class="movie-card"
+    onclick="openTrailer('videos/spiderman.mp4')">
+
+      <img src="https://image.tmdb.org/t/p/original/iQFcwSGbZXMkeyKrxbPnwnRo5fl.jpg">
+
+      <div class="movie-overlay">
+
+        <h3>Spider-Man</h3>
+
+        <p>Marvel • Hero</p>
+
+        <button>▶ Trailer</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- FOOTER -->
+<footer>
+
+  <h2>MYFLIX</h2>
+
+  <p>
+    Unlimited Movies & Premium Entertainment
+  </p>
+
+</footer>
+
+<script src="script.js"></script>
+<!-- TRAILER POPUP -->
+<div class="trailer-popup" id="trailerPopup">
+
+  <div class="close-popup" onclick="closeTrailer()">
+    ✕
+  </div>
+
+  <video
+id="trailerVideo"
+controls
+autoplay
+playsinline>
+</video>
+</div>
+
+<!-- PARTICLES -->
+<div class="particles"></div>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8e7b13f.mp3?filename=cyberpunk-moonlight-sonata-ambient-110997.mp3">
+</audio>
+</body>
+</html>

@@ -1,0 +1,668 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#050505;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#ff003c;
+    border-radius:20px;
+}
+
+/* LOADER */
+.loader{
+    position:fixed;
+    inset:0;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+    animation:fadeOut 1s ease forwards;
+    animation-delay:2s;
+}
+
+.loader h1{
+    font-size:70px;
+    letter-spacing:5px;
+}
+
+.loader span{
+    color:#ff003c;
+}
+
+@keyframes fadeOut{
+    to{
+        opacity:0;
+        visibility:hidden;
+    }
+}
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+    padding:25px 70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    background:linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+    transition:0.3s;
+}
+
+.logo{
+    font-size:35px;
+    font-weight:800;
+}
+
+.logo span{
+    color:#ff003c;
+    text-shadow:0 0 15px #ff003c;
+}
+
+nav{
+    display:flex;
+    gap:35px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+    position:relative;
+}
+
+nav a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    width:0%;
+    height:2px;
+    background:#ff003c;
+    transition:0.3s;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+nav a:hover{
+    color:#ff003c;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.profile input{
+    width:220px;
+    padding:12px 18px;
+    border:none;
+    border-radius:30px;
+    outline:none;
+    background:rgba(255,255,255,0.1);
+    color:white;
+    backdrop-filter:blur(10px);
+}
+
+.profile img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    border:2px solid #ff003c;
+}
+
+/* HERO */
+.hero{
+    width:100%;
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to right, rgba(0,0,0,0.95), rgba(0,0,0,0.3));
+}
+
+.hero-content{
+    position:absolute;
+    top:50%;
+    left:70px;
+    transform:translateY(-50%);
+    z-index:2;
+    max-width:650px;
+}
+
+.top-tag{
+    color:#ff003c;
+    margin-bottom:15px;
+    letter-spacing:3px;
+}
+
+.hero-content h1{
+    font-size:100px;
+    line-height:90px;
+    margin-bottom:25px;
+    text-shadow:0 0 25px rgba(255,0,60,0.6);
+}
+
+.hero-content p{
+    color:#d0d0d0;
+    line-height:30px;
+    margin-bottom:35px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:20px;
+}
+
+.play-btn,
+.list-btn{
+    padding:16px 35px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:16px;
+}
+
+.play-btn{
+    background:#ff003c;
+    color:white;
+    box-shadow:0 0 25px rgba(255,0,60,0.5);
+}
+
+.play-btn:hover{
+    transform:scale(1.08);
+}
+
+.list-btn{
+    background:rgba(255,255,255,0.1);
+    color:white;
+    border:1px solid rgba(255,255,255,0.2);
+    backdrop-filter:blur(10px);
+}
+
+/* MOVIES */
+.movies{
+    padding:80px 70px;
+}
+
+.section-title h2{
+    font-size:35px;
+    margin-bottom:35px;
+}
+
+.movie-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+    gap:25px;
+}
+
+.movie-card{
+    height:380px;
+    border-radius:20px;
+    overflow:hidden;
+    position:relative;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.movie-card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 0 30px rgba(255,0,60,0.4);
+}
+
+.movie-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.movie-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.2));
+
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+
+    padding:20px;
+
+    opacity:0;
+    transition:0.3s;
+}
+
+.movie-card:hover .movie-overlay{
+    opacity:1;
+}
+
+.movie-overlay h3{
+    font-size:24px;
+    margin-bottom:5px;
+}
+
+.movie-overlay p{
+    color:#ccc;
+    margin-bottom:15px;
+}
+
+.movie-overlay button{
+    width:140px;
+    padding:12px;
+    border:none;
+    border-radius:30px;
+    background:#ff003c;
+    color:white;
+    cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+    padding:50px 20px;
+    text-align:center;
+    background:#0a0a0a;
+}
+
+footer h2{
+    color:#ff003c;
+    margin-bottom:10px;
+}
+
+footer p{
+    color:#888;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+
+    .navbar{
+        padding:20px;
+    }
+
+    nav{
+        display:none;
+    }
+
+    .profile input{
+        display:none;
+    }
+
+    .hero-content{
+        left:25px;
+    }
+
+    .hero-content h1{
+        font-size:60px;
+        line-height:60px;
+    }
+
+    .movies{
+        padding:40px 25px;
+    }
+
+}
+/* CINEMATIC BACKGROUND */
+.cinematic-bg{
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(
+        to right,
+        rgba(0,0,0,0.95),
+        rgba(0,0,0,0.5)
+    ),
+
+    url('https://wallpapercave.com/wp/wp4056410.jpg');
+
+    background-size:cover;
+    background-position:center;
+
+    z-index:0;
+
+    animation:zoomBg 20s ease-in-out infinite alternate;
+}
+
+/* RED LIGHT EFFECT */
+.lights{
+    position:absolute;
+    inset:0;
+
+    background:
+    radial-gradient(
+        circle at 20% 30%,
+        rgba(255,0,60,0.25),
+        transparent 30%
+    ),
+
+    radial-gradient(
+        circle at 80% 20%,
+        rgba(0,140,255,0.15),
+        transparent 30%
+    ),
+
+    radial-gradient(
+        circle at 50% 80%,
+        rgba(255,120,0,0.12),
+        transparent 35%
+    );
+
+    z-index:1;
+}
+
+/* VIDEO DARKEN */
+.hero video{
+    opacity:0.18;
+    filter:blur(1px);
+}
+
+/* OVERLAY */
+.overlay{
+    background:
+    linear-gradient(
+        to right,
+        rgba(0,0,0,0.97),
+        rgba(0,0,0,0.55),
+        rgba(0,0,0,0.7)
+    );
+}
+
+/* HERO TEXT GLOW */
+.hero-content h1{
+    text-shadow:
+    0 0 10px rgba(255,0,60,0.7),
+    0 0 25px rgba(255,0,60,0.6),
+    0 0 45px rgba(255,0,60,0.4);
+}
+
+/* BUTTON EFFECT */
+.play-btn{
+    background:linear-gradient(
+        45deg,
+        #ff003c,
+        #ff3366
+    );
+
+    box-shadow:
+    0 0 15px rgba(255,0,60,0.5),
+    0 0 35px rgba(255,0,60,0.4);
+}
+
+/* MOVIE SECTION BACKGROUND */
+.movies{
+    position:relative;
+
+    background:
+    linear-gradient(
+        to bottom,
+        #050505,
+        #0b0b0b,
+        #050505
+    );
+}
+
+/* MOVIE CARD GLASS */
+.movie-card{
+    border:1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(10px);
+}
+
+/* NAVBAR PREMIUM */
+.navbar{
+    backdrop-filter:blur(12px);
+}
+
+/* BACKGROUND ANIMATION */
+@keyframes zoomBg{
+
+    0%{
+        transform:scale(1);
+    }
+
+    100%{
+        transform:scale(1.08);
+    }
+
+}
+/* BACKGROUND SLIDESHOW */
+.bg-slider{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+}
+
+.bg-slide{
+    position:absolute;
+    inset:0;
+
+    background-size:cover;
+    background-position:center;
+
+    opacity:0;
+    transition:1.5s ease;
+
+    transform:scale(1.1);
+}
+
+.bg-slide.active{
+    opacity:1;
+    transform:scale(1);
+}
+
+.bg-slide:nth-child(1){
+    background-image:url('https://wallpapercave.com/wp/wp4056410.jpg');
+}
+
+.bg-slide:nth-child(2){
+    background-image:url('https://wallpapercave.com/wp/wp8806417.jpg');
+}
+
+.bg-slide:nth-child(3){
+    background-image:url('https://wallpapercave.com/wp/wp1945903.jpg');
+}
+
+/* GLASSMORPHISM */
+.navbar,
+.profile input,
+.list-btn{
+    background:rgba(255,255,255,0.06);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+/* PARTICLES */
+.particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+}
+
+.particles::before{
+    content:'';
+
+    position:absolute;
+    width:100%;
+    height:100%;
+
+    background-image:
+    radial-gradient(circle, rgba(255,255,255,0.4) 1px, transparent 1px);
+
+    background-size:50px 50px;
+
+    animation:particlesMove 25s linear infinite;
+
+    opacity:0.15;
+}
+
+/* TRAILER POPUP */
+.trailer-popup{
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,0.96);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:99999;
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:0.4s;
+}
+
+.trailer-popup.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.trailer-popup iframe{
+    width:85%;
+    height:80%;
+    border:none;
+    border-radius:20px;
+
+    box-shadow:
+    0 0 30px rgba(255,0,60,0.5);
+}
+
+.close-popup{
+    position:absolute;
+    top:30px;
+    right:40px;
+
+    font-size:35px;
+    color:white;
+
+    cursor:pointer;
+}
+
+/* MOVIE CARD NETFLIX STYLE */
+.movie-card{
+    transition:0.4s;
+}
+
+.movie-card:hover{
+    transform:scale(1.08);
+
+    z-index:10;
+}
+
+/* POSTER ANIMATION */
+.movie-card img{
+    transition:0.5s;
+}
+
+.movie-card:hover img{
+    transform:scale(1.12);
+}
+
+/* HERO ANIMATION */
+.hero-content{
+    animation:heroFade 1.5s ease;
+}
+
+/* BUTTON EFFECT */
+.play-btn:hover{
+    transform:scale(1.08);
+
+    box-shadow:
+    0 0 20px #ff003c,
+    0 0 40px #ff003c;
+}
+
+/* FLOATING GLOW */
+.hero::after{
+    content:'';
+
+    position:absolute;
+    width:600px;
+    height:600px;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,0,60,0.2),
+        transparent 70%
+    );
+
+    top:-150px;
+    right:-150px;
+
+    filter:blur(60px);
+}
+
+/* ANIMATION */
+@keyframes heroFade{
+
+    from{
+        opacity:0;
+        transform:translateY(-50%) translateX(-40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(-50%) translateX(0);
+    }
+
+}
+
+@keyframes particlesMove{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-100px);
+    }
+
+}
+/* PREMIUM VIDEO PLAYER */
+#trailerVideo{
+    width:85%;
+    max-height:80vh;
+
+    border-radius:20px;
+
+    object-fit:cover;
+
+    box-shadow:
+    0 0 30px rgba(255,0,60,0.5),
+    0 0 80px rgba(255,0,60,0.2);
+}
